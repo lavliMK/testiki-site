@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Создавай и проходи школьные тесты с помощью ИИ.">
+  <title>ТЕСТИКИ — школьные тесты</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="ТЕСТИКИ — главная"><span class="brand-mark">т</span> тестики</a>
+      <span class="top-note">Школьные тесты с ИИ</span>
+    </header>
+
+    <section id="home" class="panel hero">
+      <div class="eyebrow"><span class="spark">✦</span> УЧИСЬ И ПРОВЕРЯЙ СЕБЯ</div>
+      <h1>Проверим,<br><span>что ты знаешь?</span></h1>
+      <p class="lead">Выбери предмет, укажи тему — ИИ составит для тебя новый тест.</p>
+
+      <form id="quiz-form" class="form-grid">
+        <label class="field full">
+          <span>Школьный предмет</span>
+          <select id="subject" required>
+            <option>Математика</option><option>Русский язык</option><option>Литература</option>
+            <option>История</option><option>География</option><option>Биология</option>
+            <option>Физика</option><option>Химия</option><option>Английский язык</option><option>Информатика</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Класс</span>
+          <select id="grade" required>
+            <option value="1">1 класс</option><option value="2">2 класс</option><option value="3">3 класс</option>
+            <option value="4">4 класс</option><option value="5" selected>5 класс</option><option value="6">6 класс</option>
+            <option value="7">7 класс</option><option value="8">8 класс</option><option value="9">9 класс</option>
+            <option value="10">10 класс</option><option value="11">11 класс</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Количество вопросов</span>
+          <select id="count"><option value="5">5 вопросов</option><option value="10" selected>10 вопросов</option><option value="15">15 вопросов</option></select>
+        </label>
+        <label class="field full">
+          <span>Тема теста</span>
+          <input id="topic" maxlength="160" placeholder="Например: обыкновенные дроби" required>
+        </label>
+        <fieldset class="field full difficulty">
+          <legend>Сложность</legend>
+          <div class="choices">
+            <label><input type="radio" name="difficulty" value="Лёгкая"><span>Лёгкая</span></label>
+            <label><input type="radio" name="difficulty" value="Средняя" checked><span>Средняя</span></label>
+            <label><input type="radio" name="difficulty" value="Сложная"><span>Сложная</span></label>
+          </div>
+        </fieldset>
+        <button class="primary full" type="submit"><span>Создать тест</span><span aria-hidden="true">→</span></button>
+      </form>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="test" class="panel test-panel hidden">
+      <div class="test-head"><button id="back-home" class="back">← На главную</button><span id="progress-label"></span></div>
+      <div class="progress"><div id="progress-bar"></div></div>
+      <h2 id="quiz-title"></h2>
+      <div id="question-area"></div>
+      <div class="test-actions"><button id="next-question" class="primary" disabled>Ответить</button></div>
+    </section>
+
+    <section id="results" class="panel results-panel hidden">
+      <div class="result-icon">✓</div>
+      <p class="eyebrow">ТЕСТ ЗАВЕРШЁН</p>
+      <h2 id="result-title">Твой результат</h2>
+      <div class="score"><strong id="score-number">0/0</strong><span id="grade-label"></span></div>
+      <div id="review" class="review"></div>
+      <button id="new-quiz" class="primary full">Создать новый тест <span>→</span></button>
+    </section>
+
+    <footer>ТЕСТИКИ <span>·</span> Учись в своём темпе</footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>
