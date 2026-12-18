@@ -60,3 +60,24 @@ h2{font-size:25px;letter-spacing:-.8px;margin:0 0 22px}
 .review-item p{margin:4px 0;color:#7f7a8e;font-size:12px;line-height:1.55}
 .review-item .right{color:#398568}.review-item .wrong{color:#c05c6e}
 @media(max-width:520px){.shell{width:min(100% - 22px,760px);padding-top:14px}.top-note{font-size:10px}.panel{border-radius:19px;padding:23px 18px}.hero{padding-top:29px}.form-grid{gap:14px}.choices{gap:6px}.choices span{font-size:11px}.question{font-size:16px}}
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.support-button {
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: #e9e4ff;
+  color: #6045bd;
+  font-weight: 600;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.support-button:hover {
+  background: #dcd3ff;
+  transform: translateY(-2px);
+}
